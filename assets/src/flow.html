@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><style>.frame{width:960px;height:540px;padding:36px 44px}.t{font:700 28px Inter;letter-spacing:-.02em;margin:12px 0 4px}.s{font:400 15px Inter;color:var(--text-secondary)}
+#cv{overflow:hidden;position:absolute;left:44px;top:120px;width:520px;height:390px}.cv{position:absolute;inset:0;border:2px solid var(--line);border-radius:10px;background:var(--surface-1)}
+.ok{position:absolute;border:2px dashed var(--text-tertiary);left:11.25%;top:15%;right:11.25%;bottom:15%;border-radius:6px}
+#bb{position:absolute;border:3px solid var(--sonnet);border-radius:6px;background:rgba(231,102,36,.12);transition:none}
+#info{position:absolute;left:610px;top:130px;width:310px;font:500 17px/1.7 'JetBrains Mono'}#info b{font-weight:700}
+</style></head><body><div class="frame"><div class="eyebrow">fit_zoom(pins, size) · real numbers, Lisbon demo pins</div><div class="t">Zoom in until the pins no longer fit</div>
+<div class="s">Free area = canvas minus 90 px margin on every side (dashed). Largest zoom that fits wins.</div>
+<div id="cv"><div class="cv"></div><div class="ok"></div><div id="bb"></div></div><div id="info"></div></div>
+<script>const S=[[17, 606, 1123], [16, 303, 561], [15, 151, 281]],W=800,H=600,M=90;
+function render(t){const i=Math.min(S.length-1,Math.floor(t/1.5));const [z,w,h]=S[i];const fit=w<=W-2*M&&h<=H-2*M;
+const k=520/W,bb=document.getElementById('bb');const bw=w*k,bh=h*k;bb.style.width=bw+'px';bb.style.height=bh+'px';bb.style.left=(260-bw/2)+'px';bb.style.top=(195-bh/2)+'px';
+bb.style.borderColor=fit?'#00a888':'#e76624';bb.style.background=fit?'rgba(0,168,136,.16)':'rgba(231,102,36,.12)';
+document.getElementById('info').innerHTML=`zoom <b>${z}</b><br>pin span ${w} x ${h} px<br>free area ${W-2*M} x ${H-2*M} px<br>`+(fit?'<b style="color:#00a888">fits: pick zoom '+z+'</b>':'<b style="color:#e76624">too big, zoom out</b>');}
+render(0);</script></body></html>

@@ -1,0 +1,4 @@
+analysis\out\lisbon.png  (tiles: 12 downloaded, 0 from cache)
+real	0m15.055s
+analysis\out\lisbon.png  (tiles: 0 downloaded, 12 from cache)
+real	0m0.574s

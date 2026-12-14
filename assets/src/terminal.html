@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><style>.frame{width:960px;height:600px;padding:28px}.win{height:100%;display:flex;flex-direction:column;overflow:hidden}
+.bar{height:38px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line)}.bar i{width:12px;height:12px;border-radius:50%;background:#3a3a3a}
+.bar span{margin-left:10px;font:500 12px 'JetBrains Mono';color:var(--text-tertiary)}pre{flex:1;padding:18px 20px;font:400 15px/1.7 'JetBrains Mono';color:#cfcfcf;white-space:pre;overflow:hidden}
+.p{color:var(--haiku)}.c{color:var(--text-primary)}.d{color:var(--text-tertiary)}.cur{display:inline-block;width:8px;height:17px;background:#cfcfcf;vertical-align:-3px}</style></head><body><div class="frame"><div class="card win"><div class="bar"><i></i><i></i><i></i><span>~ - bash (first run, then second run; real output)</span></div><pre id="t"></pre></div></div>
+<script>const L=[["cmd","python -m osm_pin_map lisbon.png --pins-file examples/lisbon_cafes.pins --size 800x600"],["out","lisbon.png  (tiles: 12 downloaded, 0 from cache)"+"\n<span class='d'>real 0m15.055s   (12 tiles, 1 s apart, includes Python start-up)</span>"],["cmd","python -m osm_pin_map lisbon.png --pins-file examples/lisbon_cafes.pins --size 800x600"],["out","lisbon.png  (tiles: 0 downloaded, 12 from cache)"+"\n<span class='d'>real 0m0.574s</span>"]];
+const CPS=60,plan=[];let t0=0.5;for(const [k,s] of L){if(k=="cmd"){plan.push([k,s,t0]);t0+=s.length/CPS+0.4;}else{plan.push([k,s,t0]);t0+=1.6;}}
+const esc=x=>x.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function render(t){let h="",ty=false;for(const [k,s,a] of plan){if(t<a)break;if(k=="cmd"){const n=Math.min(s.length,Math.floor((t-a)*CPS));h+=`<span class='p'>$</span> <span class='c'>${esc(s.slice(0,n))}</span>`;if(n<s.length){ty=true;break;}h+="\n";}else h+=s.replace(/</g,'<')+"\n";}
+if(!ty)h+=`<span class='p'>$</span> `;h+=`<span class="cur" style="opacity:${ty||Math.floor(t*2)%2==0?1:0}"></span>`;document.getElementById('t').innerHTML=h;}
+render(0);</script></body></html>

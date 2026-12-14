@@ -1,0 +1,31 @@
+{
+ "size": [
+  800,
+  600
+ ],
+ "min_interval_s": 1.0,
+ "user_agent": "osm-pin-map/0.1 (+https://github.com/Cray5TP/osm-pin-map)",
+ "maps": {
+  "lisbon_cafes": {
+   "pins": 4,
+   "zoom": 15,
+   "tiles_downloaded": 12,
+   "tiles_from_cache_first_run": 0,
+   "first_run_s": 11.48,
+   "warm_median_s": 0.02,
+   "warm_runs": 7,
+   "warm_tiles_fetched": 0
+  },
+  "kyoto_temples": {
+   "pins": 4,
+   "zoom": 14,
+   "tiles_downloaded": 12,
+   "tiles_from_cache_first_run": 0,
+   "first_run_s": 11.44,
+   "warm_median_s": 0.019,
+   "warm_runs": 7,
+   "warm_tiles_fetched": 0
+  }
+ },
+ "total_tiles_downloaded": 24
+}

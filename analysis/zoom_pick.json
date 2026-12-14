@@ -1,0 +1,50 @@
+{
+ "sets": 10000,
+ "seed": 20261214,
+ "sizes": [
+  [
+   800,
+   600
+  ],
+  [
+   1000,
+   760
+  ],
+  [
+   1200,
+   630
+  ],
+  [
+   600,
+   600
+  ]
+ ],
+ "pin_counts": "1-8",
+ "span_deg": "10^-3.5 .. 10^0.3",
+ "pick_ms_per_set": 0.0138,
+ "pins_inside_with_margin": "10000/10000",
+ "min_gap_px": 28.0,
+ "median_gap_px": 128.5,
+ "hit_zoom_floor_3": 0,
+ "zoom_histogram": {
+  "7": 17,
+  "8": 271,
+  "9": 596,
+  "10": 730,
+  "11": 686,
+  "12": 707,
+  "13": 673,
+  "14": 648,
+  "15": 676,
+  "16": 692,
+  "17": 4304
+ },
+ "sets_clipped_by_a_fixed_zoom": {
+  "fixed_zoom_14": 3547,
+  "fixed_zoom_15": 4227,
+  "fixed_zoom_16": 4876,
+  "fixed_zoom_17": 5571
+ },
+ "machine": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+ "python": "3.12.8"
+}
