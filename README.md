@@ -25,6 +25,12 @@
 
 <p align="center"><img src="assets/flow.gif" alt="Auto-zoom walks down from zoom 17 until the pin span fits inside the canvas minus the margin" width="88%"></p>
 
+## Before → After
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+Left: the four made-up coordinates in `examples/lisbon_cafes.pins`. Right: the image `python -m osm_pin_map` draws from them (OpenStreetMap tiles, attribution included). Regenerate with `python analysis/before_after.py`.
+
 ## 🤔 Why
 
 Most static-map helpers either need an API key or hammer the public tile server. This one does neither: it asks for the 10 to 20 tiles your map needs, one at a time, remembers them on disk, and refuses to go further than a small cap. You give it `lat,lon` pairs; the pin number is the order.

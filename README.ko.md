@@ -25,6 +25,12 @@
 
 <p align="center"><img src="assets/flow.gif" alt="줌 17에서 시작해 핀 범위가 캔버스에서 여백을 뺀 영역에 들어올 때까지 줌을 낮춰요" width="88%"></p>
 
+## 전후 비교
+
+<p align="center"><img src="assets/before-after.png" alt="전후 비교" width="100%"></p>
+
+왼쪽은 `examples/lisbon_cafes.pins`의 가상 좌표 4개예요. 오른쪽은 `python -m osm_pin_map`이 이 좌표로 그린 지도 이미지예요(OpenStreetMap 타일, 출처 표기 포함). `python analysis/before_after.py`로 다시 만들어요.
+
 ## 🤔 왜 만들었나요
 
 정적 지도 도구는 API 키가 필요하거나, 공개 타일 서버를 마구 두드리는 경우가 많아요. 이 도구는 둘 다 안 해요. 지도에 필요한 타일 10~20장만 하나씩 받아서 디스크에 기억해 두고, 작은 상한을 넘으면 멈춰요. `위도,경도`만 주면 되고, 핀 번호는 적은 순서예요.
