@@ -25,6 +25,32 @@
 
 <p align="center"><img src="assets/flow.gif" alt="Auto-zoom walks down from zoom 17 until the pin span fits inside the canvas minus the margin" width="88%"></p>
 
+## 🙋 New here?
+
+Sometimes you need a small map picture with numbered markers, for example "stops 1 to 4 of a walk" in a blog post or a report. Many tools for this need a paid key, or download too many map pieces from the free OpenStreetMap server, which is run by volunteers. `osm-pin-map` takes a list of coordinates, picks the right zoom so every marker is visible, downloads only the few map pieces it needs (slowly and politely), saves them for next time, and writes one PNG. It is for anyone who wants a quick, free map image without being rude to a free service. The headline "0 pins cut off" means that in 10,000 random tests, no marker ever fell outside the picture or onto the edge. "20 ms, 0 requests" means that once the map pieces are saved, redrawing takes a fiftieth of a second and uses no internet.
+
+### 📖 Words used here
+
+- **OpenStreetMap (OSM)**: a free world map made by volunteers, like a Wikipedia for maps.
+- **Tile**: a small square map picture (256 pixels). A big map is made by putting many tiles side by side.
+- **Tile server / tile policy**: the computer that hands out the tiles, and its rules for fair use (identify yourself, save tiles, do not ask too fast).
+- **Zoom level**: how close the map is. A small number shows a country, a big number shows streets. This tool goes from 3 to 17.
+- **Auto-zoom / fit**: the tool picks the biggest zoom at which all pins still fit in the picture with some space around them.
+- **Pin / coordinates (`lat,lon`)**: a marker on the map, and its position given as latitude (north-south) and longitude (east-west).
+- **Cache / cold / warm**: a saved copy of the tiles on your disk. Cold means nothing is saved yet and everything must be downloaded; warm means the tiles are already saved.
+- **Throttle**: deliberately waiting between requests (here 1 second) so the server is not overloaded.
+- **Request / 403 / 429**: a request is asking the server for a tile. 403 and 429 are the server's way of saying "you are blocked" or "slow down"; the tool stops when it sees them.
+- **User-Agent**: a short text that tells the server which program is asking. The policy asks you to give a real one.
+- **Attribution**: the visible credit line "© OpenStreetMap contributors" that must stay on the map.
+- **Web Mercator**: the map projection that puts the round Earth onto a flat picture; it is what web maps use.
+- **Meridian (180th)**: the line where longitude wraps around from east to west on the far side of the Earth; pins that cross it are not handled.
+- **Retina (`@2x`)**: extra sharp map tiles for high-resolution screens; not supported here.
+- **Bounding box / span**: the smallest rectangle that contains all pins, and its size.
+- **PNG**: a common image file type.
+- **ms / median / seed**: a thousandth of a second; the middle value of many runs; a number that makes random tests repeatable.
+- **Mock / offline test**: a test that fakes the download so it runs without internet.
+- **pip / pytest**: the Python installer, and the tool that runs the automatic checks.
+
 ## Before → After
 
 <p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
@@ -80,6 +106,8 @@ Everything below was run on one Windows PC (AMD Ryzen, Python 3.12.8, Pillow 13.
 
 - **Auto-zoom (simulated, offline, `python analysis/zoom_pick.py`)**: 10,000 random pin sets, seed 20261214, 1 to 8 pins, spans from about 30 m to 2 degrees, four canvas sizes. All 10,000 end up with every pin graphic inside the canvas; the smallest gap between a pin and the edge was 28 px (median 128.5 px). The floor (zoom 3) was never reached. One pick takes about 0.014 ms.
 - **Download and cache (real tiles, `python analysis/render_bench.py`)**: two 800x600 maps with 4 made-up pins each, 12 tiles each, 1 s between requests. Cold 11.5 s per map; warm 19 to 20 ms, 0 tiles fetched. In total 36 tiles were requested while building this repo (24 for the benchmark, 12 for the terminal GIF).
+
+**How to read the numbers.** Pin sets that fit: the good value is all of them (10,000 / 10,000); compare it with a fixed zoom, which cut pins off in 35% to 56% of the same sets. The smallest gap between a pin and the edge (28 px, median 128.5 px) should stay above zero; it shows pins are never touching the border. Render time: cold is slow on purpose (about 1 s per tile, to be kind to the server), and warm is fast (about 20 ms). If the warm time is slow or "tiles fetched" is not 0 on a repeat run, the cache is not working. Tiles requested should stay far below the 48-tile cap.
 
 ## ⚙️ How it works
 
