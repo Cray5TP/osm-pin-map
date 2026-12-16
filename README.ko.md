@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.png" alt="osm-pin-map: OpenStreetMap 지도에 번호 핀, 줌은 알아서. 캐시 렌더 20 ms, 타일 요청 0건" width="100%"></p>
+<p align="center"><img src="assets/hero.ko.png" alt="osm-pin-map: OpenStreetMap 지도에 번호 핀, 줌은 알아서. 캐시 렌더 20 ms, 타일 요청 0건" width="100%"></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-191919?style=flat-square" alt="MIT"></a>
@@ -21,13 +21,13 @@
 
 <p align="center"><a href="#-설치">🚀 설치</a> · <a href="#-결과">📊 결과</a> · <a href="#%EF%B8%8F-동작-방식">⚙️ 동작 방식</a> · <a href="#%EF%B8%8F-한계">⚠️ 한계</a> · <a href="README.md">🇬🇧 English</a></p>
 
-<p align="center"><img src="assets/results.png" alt="데모 지도 두 장: 리스본 카페(가상), 교토 사찰 산책(가상)" width="100%"></p>
+<p align="center"><img src="assets/results.ko.png" alt="데모 지도 두 장: 리스본 카페(가상), 교토 사찰 산책(가상)" width="100%"></p>
 
 <p align="center"><img src="assets/flow.gif" alt="줌 17에서 시작해 핀 범위가 캔버스에서 여백을 뺀 영역에 들어올 때까지 줌을 낮춰요" width="88%"></p>
 
 ## 전후 비교
 
-<p align="center"><img src="assets/before-after.png" alt="전후 비교" width="100%"></p>
+<p align="center"><img src="assets/before-after.ko.png" alt="전후 비교" width="100%"></p>
 
 왼쪽은 `examples/lisbon_cafes.pins`의 가상 좌표 4개예요. 오른쪽은 `python -m osm_pin_map`이 이 좌표로 그린 지도 이미지예요(OpenStreetMap 타일, 출처 표기 포함). `python analysis/before_after.py`로 다시 만들어요.
 
@@ -69,12 +69,12 @@ print(src.fetched, src.cached)                                   # 새로 받은
 
 <table>
 <tr>
-<td width="50%"><img src="assets/fig1.png" alt="가상 핀 10,000세트에서 고른 줌"><br><sub><b>그림 1</b> 가상 핀 10,000세트의 자동 줌. 4,304세트는 최대 줌 17, 나머지는 7~16에 퍼졌어요.</sub></td>
-<td width="50%"><img src="assets/fig2.png" alt="고정 줌에서 잘리는 세트 비율"><br><sub><b>그림 2</b> 같은 세트에 줌을 고정하면 35%(줌 14)~56%(줌 17)에서 핀이 잘려요. 자동 줌은 0.</sub></td>
+<td width="50%"><img src="assets/fig1.ko.png" alt="가상 핀 10,000세트에서 고른 줌"><br><sub><b>그림 1</b> 가상 핀 10,000세트의 자동 줌. 4,304세트는 최대 줌 17, 나머지는 7~16에 퍼졌어요.</sub></td>
+<td width="50%"><img src="assets/fig2.ko.png" alt="고정 줌에서 잘리는 세트 비율"><br><sub><b>그림 2</b> 같은 세트에 줌을 고정하면 35%(줌 14)~56%(줌 17)에서 핀이 잘려요. 자동 줌은 0.</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="assets/fig3.png" alt="처음 실행과 캐시 실행 시간"><br><sub><b>그림 3</b> 처음 실행 11.5초(타일 12장, 1초 간격), 캐시 실행 19~20 ms(7회 중앙값, 요청 0건).</sub></td>
-<td width="50%"><img src="assets/fig4.png" alt="타일 정책 보호 장치"><br><sub><b>그림 4</b> 정책 보호 장치: User-Agent, 캐시, 속도 제한, 타일 상한, 출처 표기, 사용자 서버.</sub></td>
+<td width="50%"><img src="assets/fig3.ko.png" alt="처음 실행과 캐시 실행 시간"><br><sub><b>그림 3</b> 처음 실행 11.5초(타일 12장, 1초 간격), 캐시 실행 19~20 ms(7회 중앙값, 요청 0건).</sub></td>
+<td width="50%"><img src="assets/fig4.ko.png" alt="타일 정책 보호 장치"><br><sub><b>그림 4</b> 정책 보호 장치: User-Agent, 캐시, 속도 제한, 타일 상한, 출처 표기, 사용자 서버.</sub></td>
 </tr>
 </table>
 
